@@ -28,3 +28,27 @@ gnbLinks.forEach(function (link) {
     gnb.classList.remove('open');
   });
 });
+
+// 모달 닫기
+const modal = document.querySelector('.modal');
+const modalClose = document.querySelector('.modal-close');
+
+modalClose.addEventListener('click', function () {
+  modal.classList.remove('open');
+});
+
+// 메인 페이지에만 있는 기능
+const modalOpen = document.querySelector('.modal-open');
+
+if (modalOpen) {
+  AOS.init();
+
+  const swiper = new Swiper('.swiper', {
+    loop: true,
+    pagination: { el: '.swiper-pagination' },
+  });
+
+  modalOpen.addEventListener('click', function () {
+    modal.classList.add('open');
+  });
+}
