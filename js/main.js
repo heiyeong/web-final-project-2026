@@ -52,3 +52,73 @@ if (modalOpen) {
     modal.classList.add('open');
   });
 }
+
+// 문의하기 페이지에만 있는 기능
+const submitBtn = document.querySelector('#submitBtn');
+
+if (submitBtn) {
+  // 콤보박스
+  const comboBtn = document.querySelector('.combo-btn');
+  const comboList = document.querySelector('.combo-list');
+  const comboItems = document.querySelectorAll('.combo-list li');
+
+  comboBtn.addEventListener('click', function () {
+    comboList.classList.toggle('open');
+  });
+
+  comboItems.forEach(function (item) {
+    item.addEventListener('click', function () {
+      comboBtn.textContent = item.textContent;
+      comboList.classList.remove('open');
+    });
+  });
+
+  // 폼 에러 확인
+  const nameField = document.querySelector('#nameField');
+  const emailField = document.querySelector('#emailField');
+  const typeField = document.querySelector('#typeField');
+  const messageField = document.querySelector('#messageField');
+
+  const nameInput = document.querySelector('#userName');
+  const emailInput = document.querySelector('#userEmail');
+  const messageInput = document.querySelector('#userMessage');
+  const emailMsg = document.querySelector('#emailMsg');
+
+  submitBtn.addEventListener('click', function () {
+    if (nameInput.value === '') {
+      nameField.classList.add('error');
+    } else {
+      nameField.classList.remove('error');
+    }
+
+    // 이메일은 @ 가 들어 있는지도 확인
+    if (emailInput.value === '') {
+      emailMsg.textContent = '이메일을 입력해 주세요.';
+      emailField.classList.add('error');
+    } else if (emailInput.value.includes('@') === false) {
+      emailMsg.textContent = '이메일 형식이 올바르지 않습니다.';
+      emailField.classList.add('error');
+    } else {
+      emailField.classList.remove('error');
+    }
+
+    if (comboBtn.textContent === '선택하세요') {
+      typeField.classList.add('error');
+    } else {
+      typeField.classList.remove('error');
+    }
+
+    if (messageInput.value === '') {
+      messageField.classList.add('error');
+    } else {
+      messageField.classList.remove('error');
+    }
+
+    // 에러가 하나도 없으면 성공 모달 열기
+    const errors = document.querySelectorAll('.field.error');
+
+    if (errors.length === 0) {
+      modal.classList.add('open');
+    }
+  });
+}
