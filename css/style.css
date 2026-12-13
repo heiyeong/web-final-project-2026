@@ -452,3 +452,144 @@ main {
   margin: 16px 0 32px;
   color: var(--text-sub);
 }
+
+/* 문의하기 페이지 */
+.contact {
+  display: flex;
+  gap: 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 100px 40px 120px;
+}
+
+.contact-info {
+  width: 45%;
+}
+
+.contact-title {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.contact-desc {
+  margin-top: 24px;
+  color: var(--text-sub);
+}
+
+.contact-list {
+  margin-top: 48px;
+}
+
+.contact-list li {
+  padding: 16px 0;
+  border-top: 2px solid var(--line);
+}
+
+.contact-sub {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.contact-list p {
+  color: var(--text-sub);
+}
+
+.contact-form {
+  width: 55%;
+}
+
+.field {
+  margin-bottom: 28px;
+}
+
+.field label,
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.combo-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  outline: none;
+  text-align: left;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.combo-btn:focus {
+  border-color: var(--point);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-sub);
+}
+
+/* 에러 */
+.msg {
+  display: none;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.error .msg {
+  display: block;
+}
+
+.error input,
+.error textarea,
+.error .combo-btn {
+  border-color: var(--error);
+}
+
+/* 콤보박스 */
+.combo {
+  position: relative;
+}
+
+.combo-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-top: 0;
+}
+
+.combo-list.open {
+  display: block;
+}
+
+.combo-list li {
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.combo-list li:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
+}
