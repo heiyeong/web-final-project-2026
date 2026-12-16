@@ -341,8 +341,14 @@ main {
   padding-bottom: 48px;
 }
 
+.swiper-pagination-bullet {
+  background: var(--text);
+  opacity: 0.4;
+}
+
 .swiper-pagination-bullet-active {
   background: var(--point);
+  opacity: 1;
 }
 
 .journal-slide {
@@ -630,7 +636,8 @@ main {
   }
 
   .number {
-    font-size: 52px;
+    font-size: 44px;
+    white-space: nowrap;
   }
 
   .journal-slide {
