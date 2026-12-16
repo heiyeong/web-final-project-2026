@@ -100,3 +100,154 @@ web-final-project-2026/
 - `reset.css`로 기본 스타일 초기화 후 `style.css` 연결
 - 모든 이미지에 `alt` 작성, 모든 입력 항목에 `label` 연결
 - 두 페이지는 로고(→ 메인)와 GNB의 문의하기(→ 문의 페이지)로 서로 연결
+
+# 코드 설명
+
+## 문항 1. JavaScript: 다크모드 토글 흐름
+
+**전체 흐름:** `.toggle-btn` 클릭 → `toggleDarkMode()` 실행 → `body`에 `dark-mode` 클래스 추가·제거 → CSS 변수 값 변경 → 페이지 전체 색상 전환
+
+### 1단계. 버튼에 클릭 이벤트 연결
+
+두 페이지의 헤더에는 같은 토글 버튼이 있고, 두 페이지 모두 `js/main.js`를 연결합니다.
+
+```html
+<button class="toggle-btn" type="button">다크 모드</button>
+```
+
+```js
+const body = document.querySelector('body');
+const toggleBtn = document.querySelector('.toggle-btn');
+
+toggleBtn.addEventListener('click', toggleDarkMode);
+```
+
+`querySelector`로 색을 바꿀 대상인 `body`와 누를 대상인 `.toggle-btn`을 찾아 변수에 담습니다. 이벤트 대상 요소는 `toggleBtn`, 이벤트 종류는 `click`입니다. `toggleDarkMode` 뒤에 괄호를 붙이지 않았기 때문에 페이지가 열릴 때 바로 실행되지 않고, 버튼을 클릭할 때마다 실행됩니다.
+
+### 2단계. `toggleDarkMode` 함수 실행
+
+```js
+function toggleDarkMode() {
+  body.classList.toggle('dark-mode');
+
+  if (body.classList.contains('dark-mode')) {
+    toggleBtn.textContent = '라이트 모드';
+  } else {
+    toggleBtn.textContent = '다크 모드';
+  }
+}
+```
+
+이 함수는 두 가지 일을 합니다. 먼저 `body`의 클래스를 바꾸고, 그다음 바뀐 상태를 확인해 버튼 글자를 바꿉니다. 버튼에는 현재 모드가 아니라 다음에 눌렀을 때 바뀔 모드가 표시됩니다.
+
+### 3단계. `body`의 클래스 변화
+
+`classList.toggle('dark-mode')`는 클래스가 없으면 추가하고, 있으면 제거합니다.
+
+| 클릭 | 클릭 전 `body` | 클릭 후 `body` | 버튼 글자 |
+| --- | --- | --- | --- |
+| 첫 번째 | 클래스 없음 | `dark-mode` 있음 | 라이트 모드 |
+| 두 번째 | `dark-mode` 있음 | 클래스 없음 | 다크 모드 |
+
+`classList.contains('dark-mode')`는 클래스가 있으면 `true`, 없으면 `false`를 돌려주므로 `if`의 조건으로 사용했습니다.
+
+### 4단계. CSS에서 색상 변경
+
+JS는 색상을 직접 바꾸지 않고 클래스만 바꿉니다. 실제 색상은 `css/style.css`의 변수가 결정합니다.
+
+```css
+:root {
+  --bg: #fbfaf5;
+  --text: #141414;
+}
+
+body.dark-mode {
+  --bg: #161616;
+  --text: #f2f1ec;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+```
+
+(변수 7개 중 배경색과 글자색 2개만, `body`는 색상 속성만 옮겼습니다.)
+
+평소에는 `:root`에 선언한 값이 쓰입니다. `body`에 `dark-mode`가 붙으면 `body.dark-mode` 선택자가 적용되어 같은 이름의 변수에 어두운 화면용 값이 들어갑니다. 헤더, 카드, 모달, 입력창은 모두 `body` 안에 있고 색상을 `var(--bg)`, `var(--text)`처럼 변수로 쓰기 때문에, 요소마다 다크모드 스타일을 따로 만들지 않아도 한꺼번에 바뀝니다. 배경은 아이보리에서 짙은 차콜로, 글자는 검정에서 밝은 색으로 전환됩니다.
+
+클래스 상태를 따로 저장하지 않으므로 새로고침하거나 다른 페이지로 이동하면 라이트 모드로 돌아갑니다.
+
+## 문항 2. HTML + CSS: 반응형 영역 설명
+
+**선택한 영역:** 메인 페이지(`index.html`) 제품 섹션의 카드 목록 `.card-list`
+
+### HTML 구조
+
+```html
+<ul class="card-list">
+  <li class="card" id="messenger" data-aos="fade-up">
+    <img class="card-img" src="..." alt="가죽 끈이 달린 회색 캔버스 메신저백" width="600" height="750">
+    <h3 class="card-title">메신저백 No.214</h3>
+    <p class="card-meta">폐천막 원단 · 12L</p>
+  </li>
+  <!-- 같은 구조의 li.card가 모두 6개 -->
+</ul>
+```
+
+(이미지 주소는 길어서 `...`로 줄였습니다.)
+
+`section.products` 안의 `ul.card-list`가 부모이고, 제품 하나가 `li.card` 하나입니다. 카드 안에는 사진(`img.card-img`), 제품 이름(`h3.card-title`), 원단과 용량(`p.card-meta`)이 들어 있습니다. 열 개수는 부모인 `.card-list`에서 정하므로 화면이 바뀌어도 HTML은 그대로입니다.
+
+### 화면 너비별 CSS 변화
+
+**PC (1440px 이상) — 기본 스타일**
+
+```css
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+  margin-top: 40px;
+}
+```
+
+**태블릿 (768px ~ 1439px)**
+
+```css
+@media (max-width: 1439px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+```
+
+**모바일 (767px 이하)**
+
+```css
+@media (max-width: 767px) {
+  .step-list,
+  .card-list {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+}
+```
+
+| 구간 | `grid-template-columns` | 카드 6개의 배치 |
+| --- | --- | --- |
+| PC | `repeat(3, 1fr)` | 3열 2줄 |
+| 태블릿 | `repeat(2, 1fr)` | 2열 3줄 |
+| 모바일 | `1fr` | 1열 6줄 |
+
+### 속성별 설명
+
+- **`grid-template-columns`**: 실제로 배치를 바꾸는 속성입니다. `1fr`은 간격을 뺀 남은 너비를 나눈 한 몫이라서, `repeat(3, 1fr)`은 같은 너비의 열 3개를 만듭니다. 태블릿에서는 열이 2개, 모바일에서는 1개로 줄고, 자리가 없는 카드는 자동으로 다음 줄로 내려갑니다.
+- **`gap`**: 미디어쿼리에서 다시 쓰지 않았으므로 모든 화면에서 줄 사이 `48px`, 열 사이 `32px`이 유지됩니다. 모바일은 열이 하나라 줄 사이 간격만 보입니다.
+- **`margin-top`**: 모바일에서 `.step-list`와 함께 묶어 `40px`로 썼습니다. `.card-list`는 기본값도 `40px`이라 값이 달라지지 않고, `.step-list`만 `64px`에서 `40px`로 줄어듭니다.
+
+767px 이하에서는 두 미디어쿼리의 조건이 모두 맞습니다. 선택자의 우선순위가 같으면 나중에 쓴 규칙이 적용되므로, 파일에서 더 아래에 있는 모바일 규칙의 `1fr`이 최종 적용됩니다.
+
+### 화면 변화와 이유
+
+화면이 좁은데 3열을 그대로 두면 카드 폭이 너무 좁아져 사진과 제품 이름을 보기 어렵습니다. 그래서 너비가 줄어들수록 열 수를 줄여 카드 폭을 확보했습니다. `.card-img`는 `width: 100%`라서 사진도 카드 폭에 맞춰 크기가 바뀝니다. 그 결과 PC에서는 여러 제품을 한눈에 비교할 수 있고, 모바일에서는 제품을 하나씩 큰 사진으로 보며 아래로 스크롤하게 됩니다.
