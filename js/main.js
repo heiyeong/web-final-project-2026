@@ -91,11 +91,13 @@ if (submitBtn) {
       nameField.classList.remove('error');
     }
 
-    // 이메일은 @ 가 들어 있는지도 확인
+    // 이메일은 '글자@글자.com' 같은 형식인지도 확인
+    const emailRule = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
     if (emailInput.value === '') {
       emailMsg.textContent = '이메일을 입력해 주세요.';
       emailField.classList.add('error');
-    } else if (emailInput.value.includes('@') === false) {
+    } else if (emailRule.test(emailInput.value) === false) {
       emailMsg.textContent = '이메일 형식이 올바르지 않습니다.';
       emailField.classList.add('error');
     } else {
